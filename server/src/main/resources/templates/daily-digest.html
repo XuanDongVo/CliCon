@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Auction Digest</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#f3f4f6; margin:0; padding:20px; }
+        .container { max-width:600px; margin:0 auto; background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(15,23,42,0.08); }
+        .header { background:#c2410c; color:#fff; padding:24px 20px; text-align:center }
+        .header h1 { margin:0; font-size:22px }
+        .content { padding:24px 20px; color:#111827; line-height:1.6 }
+        .cta { display:block; text-align:center; margin:18px 0 }
+        .btn { background:#111827; color:#fff; padding:12px 18px; text-decoration:none; border-radius:8px; font-weight:700; display:inline-block }
+        .footer { padding:16px 20px 22px; font-size:12px; color:#4b5563; text-align:center; background:#f9fafb; }
+        .small { font-size:12px; color:#6b7280 }
+        a.unsubscribe { color:#1d4ed8; text-decoration:underline }
+        .auction-card { border:1px solid #e5e7eb; border-radius:10px; padding:12px; display:flex; align-items:center; gap:12px; background:#fff; margin:12px 0 }
+        .auction-title { font-weight:700; color:#111827 }
+        .auction-price { color:#c2410c; font-weight:800; margin-top:4px }
+        .empty-state { border:1px dashed #cbd5e1; border-radius:10px; padding:16px; text-align:center; color:#6b7280; background:#f8fafc }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Today's Auctions</h1>
+        <div class="small" th:text="${date}"></div>
+    </div>
+    <div class="content">
+        <p>Hi there,</p>
+        <p>Here are the auctions happening today. Check them out and place your bids!</p>
+
+        <div th:if="${hasAuctions}">
+            <div th:each="a : ${auctions}" class="auction-card">
+                <img th:src="${a.image}" alt="img" style="width:72px;height:72px;object-fit:cover;border-radius:8px;background:#f3f4f6;"/>
+                <div>
+                    <div class="auction-title" th:text="${a.title}"></div>
+                    <div class="auction-price" th:text="${a.price}"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <a th:href="${ctaUrl}" class="btn">View today's auctions</a>
+        </div>
+
+        <p class="small">You received this email because you subscribed to daily auction updates.</p>
+    </div>
+    <div class="footer">
+        <p class="small">If you don't want to receive these emails, <a th:href="${unsubscribeUrl}" class="unsubscribe">unsubscribe here</a>.</p>
+        <p class="small">&copy; <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}"></span> Our Auction Platform</p>
+    </div>
+</div>
+</body>
+</html>

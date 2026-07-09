@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don dau gia het han thanh toan</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 0; padding: 24px; background: #f8fafc; color: #0f172a;">
+  <div style="max-width: 640px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px;">
+    <h2 style="margin-top: 0; color: #b91c1c;">Don thanh toan dau gia da het han</h2>
+    <p>Xin chao <strong th:text="${username}">User</strong>,</p>
+    <p>
+      Don dau gia cua ban cho san pham <strong th:text="${productName}">San pham</strong>
+      (gia thang <strong th:text="${winningAmount}">0</strong> VND) da qua thoi han thanh toan va bi huy.
+    </p>
+    <p>Ban co the tiep tuc theo doi cac phien dau gia khac tai:</p>
+    <p style="margin: 24px 0;">
+      <a th:href="${paymentsUrl}" style="display: inline-block; background: #0f172a; color: #ffffff; text-decoration: none; padding: 12px 18px; border-radius: 8px;">
+        Xem danh sach dau gia cua toi
+      </a>
+    </p>
+    <p style="font-size: 13px; color: #64748b;">Ma phien dau gia: <span th:text="${auctionId}">auction-id</span></p>
+  </div>
+</body>
+</html>

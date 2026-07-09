@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auction Reminder</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#f3f4f6; margin:0; padding:20px; }
+        .container { max-width:600px; margin:0 auto; background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(15,23,42,0.08); }
+        .header { background:#0f172a; color:#fff; padding:24px 20px; text-align:center }
+        .header h1 { margin:0; font-size:20px }
+        .content { padding:24px 20px; color:#111827; line-height:1.6 }
+        .cta { display:block; text-align:center; margin:18px 0 }
+        .btn { background:#c2410c; color:#fff; padding:12px 18px; text-decoration:none; border-radius:8px; font-weight:700; display:inline-block }
+        .meta { border:1px solid #e5e7eb; border-radius:10px; padding:12px; background:#f9fafb; margin:14px 0; }
+        .label { font-size:12px; color:#6b7280; text-transform:uppercase; letter-spacing:0.06em; }
+        .value { font-size:14px; font-weight:700; color:#111827; margin-top:4px; }
+        .footer { padding:16px 20px 22px; font-size:12px; color:#4b5563; text-align:center; background:#f9fafb; }
+        .small { font-size:12px; color:#6b7280 }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Nhắc nhở đấu giá</h1>
+        <div class="small">Sự kiện sẽ bắt đầu sau khoảng 1 giờ</div>
+    </div>
+    <div class="content">
+        <p>Chào bạn,</p>
+        <p>Cuộc đấu giá bạn đang theo dõi sắp bắt đầu. Đừng bỏ lỡ!</p>
+
+        <div class="meta">
+            <div class="label">Sản phẩm</div>
+            <div class="value" th:text="${productName}">Product name</div>
+        </div>
+
+        <div class="meta">
+            <div class="label">Thời gian bắt đầu</div>
+            <div class="value" th:text="${startTime}">Start time</div>
+        </div>
+
+        <div class="cta">
+            <a th:href="${ctaUrl}" class="btn">Xem đấu giá</a>
+        </div>
+
+        <p class="small">Bạn nhận email này vì đã theo dõi cuộc đấu giá.</p>
+    </div>
+    <div class="footer">
+        <p class="small">&copy; <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}"></span> Our Auction Platform</p>
+    </div>
+</div>
+</body>
+</html>

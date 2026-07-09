@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Unsubscribed</title>
+    <style>
+        body { margin:0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#f6f7fb; }
+        .wrap { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px }
+        .card { width:100%; max-width:680px; background:#fff; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08); padding:36px; text-align:center }
+        h1 { margin:0 0 8px; font-size:20px; color:#111 }
+        p { margin:0 0 18px; color:#445; line-height:1.5 }
+        .btn { display:inline-block; padding:12px 18px; border-radius:8px; background:#2563eb; color:#fff; text-decoration:none; font-weight:600 }
+        .ghost { display:inline-block; margin-left:12px; color:#6b7280; text-decoration:none }
+        .muted { margin-top:14px; color:#9ca3af; font-size:13px }
+        @media (max-width:480px) { .card { padding:20px } h1 { font-size:18px } }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="card">
+        <h1>You're unsubscribed from daily auction emails</h1>
+        <p>We've removed your email from the daily auction digest. You can resubscribe anytime.</p>
+
+        <div>
+            <a th:href="${resubscribeUrl}" class="btn">Resubscribe</a>
+            <a th:href="${homeUrl}" class="ghost">Return to Auctions</a>
+        </div>
+
+        <div class="muted">If you change your mind later, visit your account settings to manage subscriptions.</div>
+    </div>
+ </div>
+</body>
+</html>
