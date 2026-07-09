@@ -59,4 +59,4 @@ build/
 .next/
 .idea
 
-**/application.properties
+# **/application.properties
